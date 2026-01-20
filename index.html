@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikPress Clone - Index Berita</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="asset/css/style.css">
+
+</head>
+<body>
+
+    <!-- sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="logo">tik<span>Press</span></h1>
+            <div class="mode-toggle" onclick="document.body.classList.toggle('dark-mode')">
+                <i class="fa fa-sun"></i>
+            </div>
+        </div>
+
+        <div class="search-box">
+            <i class="fa fa-search"></i>
+            <input type="text" placeholder="Kata Pencarian...">
+        </div>
+
+        <nav class="side-nav">
+            <a href="#"><i class="fa fa-home"></i> Home</a>
+            <a href="#"><i class="fa fa-rss"></i> Index Berita</a>
+            <a href="#" class="active"><i class="fa fa-bolt"></i> Menu Dropdown <i
+                    class="fa fa-chevron-down f-right"></i></a>
+            <div class="submenu">
+                <a href="#">Submenu 1.1</a>
+                <a href="#">Submenu 1.2</a>
+            </div>
+            <a href="#"><i class="fa fa-tablet-alt"></i> ePaper</a>
+            <a href="#"><i class="fa fa-shopping-cart"></i> Buy TikPress</a>
+        </nav>
+
+        <div class="app-btn">Aplikasi (Desktop)</div>
+
+        <div class="social-follow">
+            <h3 class="social-title"><i class="fa fa-share-nodes"></i> Ikuti Kami</h3>
+            <ul class="social-list">
+                <li><a href="#"><i class="fab fa-facebook-f"></i> facebook.com</a></li>
+                <li><a href="#"><i class="fab fa-instagram"></i> instagram.com</a></li>
+                <li><a href="#"><i class="fab fa-threads"></i> threads.com</a></li>
+                <li><a href="#"><i class="fab fa-youtube"></i> youtube.com</a></li>
+                <li><a href="#"><i class="fab fa-x-twitter"></i> x.com</a></li>
+                <li><a href="#"><i class="fab fa-tiktok"></i> tiktok.com</a></li>
+                <li><a href="#"><i class="fab fa-telegram-plane"></i> telegram.org</a></li>
+                <li><a href="#"><i class="fab fa-pinterest-p"></i> id.pinterest.com</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="floating-settings">
+        <i class="fa fa-cog fa-spin"></i>
+    </div>
+
+    <!-- konten -->
+    <main class="main-content">
+        <div class="container">
+
+            <div class="ads-sticky ads-left">
+                <img src="https://hariannusantara.com/wp-content/uploads/2019/06/gambar-pemandangan-hd7.jpg" alt="Ads">
+                <div class="ads-label">ADVERTISEMENT</div>
+            </div>
+
+            <div class="top-navbar sticky-top">
+                <div class="top-links">
+                    <a href="#"><i class="fa fa-rss"></i> Index Berita</a>
+                    <a href="#"><i class="fa fa-headphones"></i> Technology</a>
+                    <a href="#"><i class="fa fa-plane"></i> Travel</a>
+                    <a href="#"><i class="fa fa-lightbulb"></i> Inspirations</a>
+                    <a href="#"><i class="fa fa-bookmark"></i> Dropdown <i class="fa fa-chevron-down"></i></a>
+                    <a href="#"><i class="fa fa-shopping-cart"></i> Buy TikPress</a>
+                </div>
+            </div>
+
+            <div class="breaking-news">
+                <div class="bn-thumb">
+                    <img src="https://via.placeholder.com/35" alt="icon">
+                </div>
+                <div class="bn-title">
+                    Power Up: Advanced Charging Solutions and Battery Tech Innovations
+                </div>
+                <div class="bn-label">Breaking News</div>
+            </div>
+
+            <div class="trending-tags">
+                <span class="trending-label">Trending Tags</span>
+                <div class="tags-list">
+                    <a href="#">AI Gadgets</a>
+                    <a href="#">Wearable Technology</a>
+                    <a href="#">Smart Homes</a>
+                    <a href="#">Smart Living</a>
+                    <a href="#">Eco-Friendly Tech</a>
+                </div>
+            </div>
+
+                        <div class="ads-sticky ads-right">
+                <img src="https://hariannusantara.com/wp-content/uploads/2019/06/gambar-pemandangan-hd7.jpg" alt="Ads">
+                <div class="ads-label">ADVERTISEMENT</div>
+            </div>
+
+
+            <!-- benner -->
+            <div class="hero-banner">
+                <img src="https://tikpress.oketheme.com/wp-content/uploads/2025/10/tikpress-ads-728x200-1.webp"
+                    alt="Banner">
+                <p class="breadcrumb ">
+                    <a href="/">Beranda</a>
+                    <span class="separator">»</span>
+                    <a href="/index-berita">Index Berita</a>
+                </p>
+                <hr>
+                <h1>Index Berita</h1> 
+                <hr>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-7 col-md-7">
+                    <div class="filter-search-container">
+                        <div class="category-dropdown">
+                            <select class="form-select-custom" id="categorySelect">
+                                <option value="" selected>Artikel berdasarkan kategori</option>
+                                <option value="tech">Technology</option>
+                                <option value="news">News</option>
+                                <option value="travel">Travel</option>
+                                <option value="inspire">Inspirations</option>
+                            </select>
+                        </div>
+                        <button class="btn-search-pink" onclick="cariArtikel()">
+                            <i class="fa fa-search"></i> Mencari
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr>
+
+            <!-- hal 1 -->
+            <div class="news-container">
+
+                <div id="page-1" class="page-content">
+                    <div class="news-index">
+                        <article class="post-card" data-category="news">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Israeli hostage freed by Hamas says ‘time is
+                                            running out’ for captives as she describes...</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Minggu, 23 Feb 20255</div>
+                                    <p class="post-excerpt">TEL AVIV — Yocheved Lifshitz, one of the first Israeli
+                                        hostages released by Hamas, took the world by surprise in late October when she
+                                        shook the hand of one of her captors and uttered a single word: “Shalom” — a
+                                        Hebrew salutation meaning “peace.” Now, in an exclusive...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/Israeli-hostage-freed-by-Hamas-300x211.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card" data-category="tech">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Remote Ready: Essential Tech Tools for the
+                                            Digital Nomad</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Minggu, 23 Feb 2025</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2025/02/remote-work2-768x504.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card" data-category="inspire">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Will Cristiano Ronaldo Play Tonight in Al-Nassr
+                                            vs Al-Ettifaq Saudi Pro League 2024-25 Match?</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Minggu, 23 Feb 2025</div>
+                                    <p class="post-excerpt">Al Nassr failed to win major title with Cristiano Ronaldo in
+                                        the squad. The Portuguese superstar has been incredible in front of the goal and
+                                        led the league in goals scored in both his full seasons. Currently the side at
+                                        the third...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2025/02/cr7-vide.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card" data-category="travel">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Ini 4 Alasan Kenapa Labuan Bajo Menarik untuk
+                                            Dikunjungi!</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Jumat, 21 Feb 2025</div>
+                                    <p class="post-excerpt">Labuan Bajo telah menjadi salah satu destinasi yang paling
+                                        banyak diincar oleh wisatawan lokal hingga asing. Memiliki pemandangan yang
+                                        indah dan kekayaan alam yang menakjubkan, menjadikan Labuan Bajo destinasi
+                                        liburan...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2025/02/labuan-bajo.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <div class="parallax-ads-container">
+                            <div class="parallax-bg">
+                                <a href="#" target="_blank"></a>
+                            </div>
+                        </div>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Gadgets on the Go: Top Tech for Business
+                                            Travelers</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Selasa, 21 Jan 2025</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/mixed-reality.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Messi has two assists as Inter Miami plays NYCFC
+                                            to draw in MLS season opener: Highlights</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Senin, 20 Jan 2025</div>
+                                    <p class="post-excerpt">All it took was five minutes for Lionel Messi to make his
+                                        mark at the start of Inter Miami’s 2025 Major League Soccer season. About 95
+                                        minutes later, Messi shined again, saving Inter Miami’s night. Messi found
+                                        new...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/Gadgets-for-Business-Travelers-400x267.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Luka Doncic’s 32-point night helps Lakers finally
+                                            win in Denver</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Rabu, 15 Jan 2025</div>
+                                    <p class="post-excerpt">DENVER — It took Luka Doncic only one quarter Saturday to
+                                        match his highest scoring output from his first three games with the Los Angeles
+                                        Lakers, tallying 16 points while L.A. built an early lead on the Denver Nuggets.
+                                        He kept...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2025/02/messi-miami.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Innovations Leading Us Towards a Sustainable
+                                            Future</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Rabu, 1 Jan 2025</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/future-of-tech-and-gadgets-featured-1200x675-1-768x432.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- hal 2 -->
+                <div id="page-2" class="page-content" style="display: none;">
+                    <div class="news-index">
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Space Tech: The Latest Innovations Propelling Us
+                                            to New Frontiers</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Selasa, 27 Feb 2024</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and redefining boundaries. With each passing day, these...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/space-tech.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Unlikely Origins: The Humble Beginnings of
+                                            Today’s Tech Titans</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Minggu, 25 Feb 202</div>
+                                    <p class="post-excerpt">Exploring the Tech-Savvy WondersThe delineation between
+                                        digital and physical continues to blur, weaving a fabric of reality that
+                                        resonates with the beats of progress. Within this exciting nexus, entrepreneurs
+                                        and tech...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/gadgetss-768x492.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Power Up: Advanced Charging Solutions and Battery
+                                            Tech Innovations </a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Sabtu, 24 Feb 2024</div>
+                                    <p class="post-excerpt">Smart Homes: Beyond Automation to AnticipationIf 2023 could
+                                        be summarized in the gadget space, it would be the year where our homes started
+                                        truly “understanding” us. Gone are the days of generic automation. With...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/ilustrasi-baterai-hp_169-300x169.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Inspirational Tales of Gadgets Changing Lives for
+                                            the Better</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Rabu, 21 Feb 2024</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/Commercial-Cleaning-Robot-300x176.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Everyday Tech: Ordinary Gadgets with
+                                            Extraordinary Features for 2023</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Sabtu, 17 Feb 2024</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/02/future-of-tech-and-gadgets-featured-1200x675-1-768x432.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <div class="parallax-ads-container">
+                            <div class="parallax-bg">
+                                <a href="#" target="_blank"></a>
+                            </div>
+                        </div>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Stories of Resilience: Failed Gadgets That Paved
+                                            the Way for Future Successes</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Kamis, 15 Feb 2024</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/hero-image-16-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Israel-Hamas war live updates: Anti-U.S. opinion
+                                            in Arab countries grows over support for...</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Jumat, 9 Feb 2024</div>
+                                    <p class="post-excerpt">President Joe Biden was visiting Mother Emanuel AME Church
+                                        in Charleston, South Carolina, on a campaign stop today when a group of war
+                                        protesters interrupted his speech. “If you really care about the lives lost
+                                        here, then...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/post-vid-1-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Israel-Hamas war live updates: Anti-U.S. opinion
+                                            in Arab countries grows over support for Israel, leaders tell Blinken</a>
+                                    </h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Jumat, 9 Feb 2024</div>
+                                    <p class="post-excerpt">President Joe Biden was visiting Mother Emanuel AME Church
+                                        in Charleston, South Carolina, on a campaign stop today when a group of war
+                                        protesters interrupted his speech. “If you really care about the lives lost
+                                        here, then...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/post-vid-5-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Hunger, thirst and chaos in southern Gaza as
+                                            hostilities drive humanitarian aid to the brink of</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Kamis, 8 Feb 2024</div>
+                                    <p class="post-excerpt">Twelve-year-old Do’a Atef spends her days knocking on doors
+                                        begging for food, or gathering firewood from a dusty hill near a refugee camp
+                                        outside Rafah, in southern Gaza, to cook the few tomatoes and peppers given to
+                                        her by strangers. Do’a told NBC News that she was displaced...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/post-vid-2-1-300x225.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Design Transcended: When Art Meets Technology in
+                                            Gadgetry</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Jumat, 2 Feb 2024</div>
+                                    <p class="post-excerpt">Exploring the Tech-Savvy WondersThe delineation between
+                                        digital and physical continues to blur, weaving a fabric of reality that
+                                        resonates with the beats of progress. Within this exciting nexus, entrepreneurs
+                                        and tech...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/hero-image-14-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <!-- hal 3 -->
+                <div id="page-3" class="page-content" style="display: none;">
+                    <div class="news-index">
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Streamlining Tasks: Automation Gadgets
+                                            Revolutionizing Everyday Work</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Rabu, 17 Jan 2024</div>
+                                    <p class="post-excerpt">As the timeline of technology perpetually accelerates, 2023
+                                        emerges as a testament to human creativity and ingenuity. The realm of gadgets
+                                        is no longer restricted to mere utility; it’s about amplifying human potential
+                                        and...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/hero-image-17-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="post-card">
+                            <div class="post-inner">
+                                <div class="post-details">
+                                    <h2 class="post-title"><a href="#">Next-Gen Consoles and Accessories for the
+                                            Ultimate Experience</a></h2>
+                                    <div class="post-date"><i class="fa fa-calendar"></i> Minggu, 7 Jan 2024</div>
+                                    <p class="post-excerpt">Exploring the Tech-Savvy WondersThe delineation between
+                                        digital and physical continues to blur, weaving a fabric of reality that
+                                        resonates with the beats of progress. Within this exciting nexus, entrepreneurs
+                                        and tech...</p>
+                                </div>
+                                <div class="post-img-wrapper">
+                                    <img src="https://tikpress.oketheme.com/wp-content/uploads/2024/01/hero-image-11-300x200.webp"
+                                        alt="Messi">
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <nav aria-label="Page navigation" class="custom-pagination mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:void(0)" onclick="changePage('prev')">&laquo;</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="javascript:void(0)" onclick="changePage(1, this)">1</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:void(0)" onclick="changePage(2, this)">2</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:void(0)" onclick="changePage(3, this)">3</a>
+                        </li>
+                        <li class="page-item">
+                            <a class="page-link" href="javascript:void(0)" onclick="changePage('next')">&raquo;</a>
+                        </li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="card mt-4 card-informasi-custom">
+                <div class="card-body p-0">
+                    <p class="informasi-text">
+                        <span class="label-informasi">Informasi:</span>
+                        Website ini adalah live demo tema WordPress TikPress. TikPress adalah tema WordPress modern
+                        untuk majalah online dan portal berita. Desainnya terinspirasi dari aplikasi populer TikTok
+                        dengan sidebar kiri fixed dan konten yang ramping, sehingga nyaman dibaca di berbagai perangkat.
+                        Free update & full support!
+                    </p>
+                </div>
+            </div>
+
+            <!-- footer -->
+            <footer class="footer-compact">
+                <div class="widget-row-small">
+                    <div class="widget-small">
+                        <h4 class="widget-title-small">Widget Kiri</h4>
+                        <p class="text-small">Tersedia widget area footer, dapat dengan mudah untuk Anda tambahkan
+                            melalui menu Widgets. Flexibel!</p>
+                    </div>
+                    <div class="widget-small">
+                        <h4 class="widget-title-small">Widget Kanan</h4>
+                        <p class="text-small">Tersedia widget area footer, dapat dengan mudah untuk Anda tambahkan
+                            melalui menu Widgets. Flexibel!</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-compact">
+                    <div class="footer-links-small">
+                        <a href="#"><i class="fas fa-user-shield"></i> Privacy</a>
+                        <a href="#"><i class="fas fa-copyright"></i> Disclaimer</a>
+                        <a href="#"><i class="fas fa-users"></i> About</a>
+                        <a href="#"><i class="fas fa-phone"></i> Contact</a>
+                    </div>
+                    <p class="brand-small">TikPress – Majalah Online Masa Kini</p>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script src="asset/js/script.js"></script>
+
+</body>
+
+</html>

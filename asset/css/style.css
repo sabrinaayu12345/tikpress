@@ -1,0 +1,677 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --tp-pink: #ff0050;
+    --tp-dark-bg: #1a1a1a;
+    --tp-body-bg: #ffffff;
+    --tp-text: #333333;
+    --tp-border: #eeeeee;
+}
+
+body.dark-mode {
+    --tp-body-bg: #000000;
+    --tp-text: #ffffff;
+    --tp-border: #333333;
+}
+
+/* PERBAIKAN UTAMA: Agar sticky jalan, overflow harus di html, bukan body */
+html {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    background-color: var(--tp-body-bg);
+    color: var(--tp-text);
+    transition: 0.3s;
+    /* JANGAN tambahkan overflow di sini */
+}
+
+/* Main Content Area - Diubah ke block agar jalur sticky terbuka */
+.main-content {
+    margin-left: 360px;
+    flex: 1;
+    padding: 20px 40px;
+    position: relative;
+    display: block;
+}
+
+.container-wrapper {
+    width: 700px;
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 5. Iklan Melayang Presisi */
+.ads-sticky {
+    position: absolute;
+    top: 60px;
+    width: 140px;
+    height: 100%;
+}
+
+.ads-left {
+    left: -150px;
+}
+
+.ads-right {
+    right: -150px;
+}
+
+.ads-sticky img {
+    width: 150px;
+    height: 500px;
+    object-fit: cover;
+    position: sticky;
+    top: 20px;
+    border-radius: 4px;
+}
+
+.ads-label {
+    font-size: 9px;
+    text-align: center;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+/* Sidebar Left */
+.sidebar {
+    width: 360px;
+    height: 100vh;
+    background: var(--tp-body-bg);
+    border-right: 1px solid var(--tp-border);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--tp-pink);
+}
+
+.mode-toggle {
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid var(--tp-border);
+    border-radius: 4px;
+}
+
+.search-box {
+    background: #f5f5f5;
+    padding: 8px 12px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    margin-left: 10px;
+    font-size: 14px;
+    width: 100%;
+}
+
+.side-nav a {
+    display: block;
+    padding: 12px 0;
+    color: var(--tp-text);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid var(--tp-border);
+}
+
+.side-nav a.active {
+    color: var(--tp-pink);
+}
+
+.side-nav i {
+    width: 25px;
+}
+
+.f-right {
+    float: right;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.submenu {
+    padding-left: 20px;
+    font-size: 14px;
+}
+
+.app-btn {
+    background: var(--tp-pink);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    border-radius: 4px;
+    margin-top: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Sosial Media (Ikuti Kami) */
+.social-follow {
+    margin-top: 30px;
+    padding-bottom: 50px;
+}
+
+.social-title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.social-title i {
+    color: var(--tp-pink);
+}
+
+.social-list {
+    list-style: none;
+    padding: 0;
+}
+
+.social-list li {
+    margin-bottom: 15px;
+}
+
+.social-list a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--tp-text);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.social-list a i {
+    width: 35px;
+    height: 35px;
+    background: #333;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+/* Iklan Fixed (Kiri & Kanan) */
+.fixed-ads-left,
+.fixed-ads-right {
+    position: fixed;
+    top: 15px;
+    width: 160px;
+    z-index: 10;
+}
+
+.fixed-ads-left {
+    right: calc(50% + 420px);
+}
+
+.fixed-ads-right {
+    left: calc(50% + 420px);
+}
+
+.fixed-ads-left img,
+.fixed-ads-right img {
+    width: 160px;
+    height: 670px;
+    object-fit: cover;
+    opacity: 0.9;
+    display: block;
+    border: 1px solid var(--tp-border);
+    border-radius: 4px;
+}
+
+.ads-label {
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #888;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Main Content Area Container */
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 5;
+}
+
+/* TOP NAVBAR STICKY - PERBAIKAN */
+.top-navbar {
+    background: #1a1a1a;
+    border-top: 4px solid var(--tp-pink);
+    padding: 10px 15px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1050;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.top-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    margin-right: 18px;
+}
+
+.breaking-news {
+    display: flex;
+    align-items: center;
+    background: var(--tp-body-bg);
+    border: 1px solid var(--tp-border);
+    margin-top: 15px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bn-thumb img {
+    display: block;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.bn-title {
+    flex: 1;
+    padding: 0 15px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bn-label {
+    background: var(--tp-pink);
+    color: white;
+    padding: 12px 15px;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+.trending-tags {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.trending-label {
+    font-weight: bold;
+    font-size: 14px;
+    border-bottom: 2px solid var(--tp-pink);
+}
+
+.tags-list a {
+    text-decoration: none;
+    color: #666;
+    border: 1px solid var(--tp-border);
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 3px;
+}
+
+.hero-banner,
+.main-image {
+    margin-top: 15px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-banner img,
+.main-image img {
+    width: 100%;
+    display: block;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    font-size: 16px;
+    margin: 10px 0;
+    color: var(--tp-text);
+}
+
+.breadcrumb a {
+    text-decoration: none;
+    color: var(--tp-text);
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+.breadcrumb a:hover {
+    color: var(--tp-pink);
+    text-decoration: underline;
+}
+
+.breadcrumb .separator {
+    margin: 0 5px;
+    color: var(--tp-text);
+    opacity: 0.7;
+}
+
+/* Filter & Search */
+.filter-search-container {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    align-items: center;
+}
+
+.category-dropdown {
+    flex: 1;
+}
+
+.form-select-custom {
+    width: 100%;
+    padding: 10px 15px;
+    background-color: var(--tp-body-bg);
+    color: var(--tp-text);
+    border: 1px solid var(--tp-border);
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.btn-search-pink {
+    background-color: var(--tp-pink);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Floating Misc */
+.floating-settings {
+    position: fixed;
+    right: 0;
+    top: 200px;
+    background: #444;
+    color: white;
+    padding: 10px;
+    border-radius: 5px 0 0 5px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.news-index {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Post Card */
+.post-card {
+    background-color: var(--tp-body-bg);
+    border: 1px solid var(--tp-border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .post-card {
+    background-color: #111111;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.post-inner {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.post-details {
+    flex: 1.5;
+}
+
+.post-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.post-title a {
+    text-decoration: none;
+    color: var(--tp-text);
+    font-weight: 700;
+}
+
+.post-title a:hover {
+    color: var(--tp-pink);
+}
+
+.post-date {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 12px;
+}
+
+.post-excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--tp-text);
+    opacity: 0.9;
+}
+
+.post-img-wrapper {
+    flex: 1;
+}
+
+.post-img-wrapper img {
+    width: 100%;
+    border-radius: 5px;
+    display: block;
+    object-fit: cover;
+}
+
+/* PARALLAX ADS */
+.parallax-ads-container {
+    display: block !important;
+    position: relative !important;
+    width: 90% !important;
+    max-width: 600px !important;
+    height: 500px !important;
+    margin: 40px auto !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    clear: both !important;
+}
+
+.parallax-bg,
+.parallax-bg a {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.parallax-bg a {
+    background-image: url('https://tikpress.oketheme.com/wp-content/uploads/2025/10/tikpress-ads-300x600-v2.webp') !important;
+    background-attachment: fixed !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-size: contain !important;
+}
+
+/* PAGINATION */
+.custom-pagination .page-item.active .page-link {
+    color: #e91e63 !important;
+    background-color: transparent !important;
+    border-color: var(--tp-border-color) !important;
+    font-weight: bold !important;
+}
+
+.custom-pagination .page-link {
+    color: var(--tp-text-pagi) !important;
+    background-color: var(--tp-bg-informasi) !important;
+    border-color: var(--tp-border-color) !important;
+}
+
+/* KOTAK INFORMASI */
+.card-informasi-custom {
+    background-color: var(--tp-bg-informasi) !important;
+    color: var(--tp-text) !important;
+    border: 1px solid rgba(0, 188, 212, 0.3) !important;
+    border-radius: 8px !important;
+    padding: 20px;
+    margin-top: 30px;
+    transition: all 0.3s ease-in-out;
+}
+
+.card-informasi-custom:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 10px 25px rgba(0, 188, 212, 0.2) !important;
+    border-color: #00bcd4 !important;
+}
+
+.label-informasi {
+    color: #00bcd4;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-bottom: 2px dashed #00bcd4;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.informasi-text {
+    line-height: 1.6;
+    font-size: 14px;
+    display: inline;
+}
+
+/* FOOTER */
+.footer-compact {
+    max-width: 800px;
+    margin: 20px auto 0;
+    background: #111;
+    padding: 20px;
+    border-top: 2px solid #ff0050;
+}
+
+.widget-row-small {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.widget-small {
+    flex: 1;
+}
+
+.widget-title-small {
+    color: #ff0050;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.text-small {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.footer-bottom-compact {
+    text-align: center;
+    border-top: 1px solid #222;
+    padding-top: 15px;
+}
+
+.footer-links-small {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.footer-links-small a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.brand-small {
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    margin: 0;
+}
+
+.banner-ads-container {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1300px) {
+
+    .fixed-ads-left,
+    .fixed-ads-right,
+    .ads-sticky {
+        display: none !important;
+    }
+
+    .mobile-ads-placeholder {
+        display: block;
+        width: 100%;
+        margin: 20px 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px 10px;
+    }
+}
